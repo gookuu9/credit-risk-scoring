@@ -1,0 +1,9 @@
+Threshold_Regime,Protected_Attribute,Subgroup,Sample_Count,Actual_Default_Rate,Approval_Rate,Default_Detection_Recall,False_Rejection_Rate,Disparate_Impact_vs_Ref
+Default (tau=0.50),Age_Group,Age < 25 (Young),39,0.4872,0.4872,0.6842,0.35,0.7066
+Default (tau=0.50),Age_Group,Age >= 25 (Adult),161,0.2547,0.6894,0.6585,0.1917,1.0
+Default (tau=0.50),Sex,Female,61,0.3279,0.5738,0.7,0.2927,0.8395
+Default (tau=0.50),Sex,Male,139,0.2878,0.6835,0.65,0.1818,1.0
+Cost-Optimal (tau*=0.19),Age_Group,Age < 25 (Young),39,0.4872,0.1282,0.9474,0.8,0.516
+Cost-Optimal (tau*=0.19),Age_Group,Age >= 25 (Adult),161,0.2547,0.2484,0.9756,0.675,1.0
+Cost-Optimal (tau*=0.19),Sex,Female,61,0.3279,0.1803,0.95,0.7561,0.7372
+Cost-Optimal (tau*=0.19),Sex,Male,139,0.2878,0.2446,0.975,0.6667,1.0

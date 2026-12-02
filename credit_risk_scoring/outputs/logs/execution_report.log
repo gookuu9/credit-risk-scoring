@@ -1,0 +1,67 @@
+================================================================================
+CREDIT RISK SCORING SYSTEM | CSE 2793 - MACHINE LEARNING WORKSHOP 1 (GROUP 3)
+Run Started: 2026-12-03 02:03:21 | Seed: random_state=42
+================================================================================
+
+Step 1: Loading UCI Statlog (German Credit) dataset...
+Source: local raw cache (/Users/ommsubhammohanty/Documents/coding/python/MLW1/MLW_FINAL_PROJECT_CREDIT_RISKING/credit_risk_scoring/data/raw/german_credit_uci.csv)
+Total Records: 1000 borrowers | Predictor Attributes: 20
+  - Good Credit Risk (0): 700 borrowers (70.0%)
+  - Bad Credit Risk  (1): 300 borrowers (30.0%)
+
+Step 2: Running Exploratory Data Analysis & Statistical Hypothesis Tests...
+Data Audit: 0 missing values | 0 duplicate rows
+Hypothesis Tests (Mann-Whitney U & Chi-Square): 15/20 features significant (p < 0.05)
+Saved EDA tables (01-03) and 5 EDA figures (fig01-fig05).
+
+Step 3: Splitting Data (80/20) & Running Leak-Free Feature Engineering...
+Train/Test Split: 800 Training (80.0%) | 200 Testing (20.0%)
+Engineered 6 Domain Features: monthly_installment_est, credit_to_age_ratio, liquidity_tier_score, financial_burden_index, employment_to_age_ratio, credit_density
+Transformed Features: 44 total | RFECV Selected: 41/44
+Leak-Free Check: IQR Winsorizer, RobustScaler, OrdinalEncoder, and OneHotEncoder were fitted ONLY on X_train.
+
+Step 4: Training & Tuning 6 Classifiers (5-Fold Stratified CV)...
+[1/6] Training Logistic Regression (Baseline)...
+      -> Train Accuracy: 73.38% | 5-Fold CV Score: 78.99% | Test Accuracy: 76.50% | ROC-AUC: 80.94% | Default Recall: 78.33%
+[2/6] Training Decision Tree (Baseline)...
+      -> Train Accuracy: 77.25% | 5-Fold CV Score: 72.13% | Test Accuracy: 68.50% | ROC-AUC: 73.74% | Default Recall: 68.33%
+[3/6] Training Random Forest...
+      -> Train Accuracy: 97.00% | 5-Fold CV Score: 79.51% | Test Accuracy: 80.00% | ROC-AUC: 79.14% | Default Recall: 60.00%
+[4/6] Training XGBoost (Cost-Weighted)...
+      -> Train Accuracy: 92.50% | 5-Fold CV Score: 79.61% | Test Accuracy: 75.00% | ROC-AUC: 80.33% | Default Recall: 66.67%
+[5/6] Training LightGBM (SMOTE Pipeline)...
+      -> Train Accuracy: 93.12% | 5-Fold CV Score: 79.58% | Test Accuracy: 77.50% | ROC-AUC: 76.94% | Default Recall: 55.00%
+[6/6] Training Multi-Layer Perceptron (MLP)...
+      -> Train Accuracy: 78.00% | 5-Fold CV Score: 78.92% | Test Accuracy: 75.50% | ROC-AUC: 79.80% | Default Recall: 70.00%
+
+Model Comparison Table (Metrics in %):
+                    Model Name  Train Acc (%)  CV Score (%)  Test Acc (%)  Precision (%)  Recall (%)  F1-Score (%)  ROC-AUC (%)
+       XGBoost (Cost-Weighted)          92.50         79.61          75.0          57.14       66.67         61.54        80.33
+     LightGBM (SMOTE Pipeline)          93.12         79.58          77.5          64.71       55.00         59.46        76.94
+                 Random Forest          97.00         79.51          80.0          69.23       60.00         64.29        79.14
+Logistic Regression (Baseline)          73.38         78.99          76.5          58.02       78.33         66.67        80.94
+  Multi-Layer Perceptron (MLP)          78.00         78.92          75.5          57.53       70.00         63.16        79.80
+      Decision Tree (Baseline)          77.25         72.13          68.5          48.24       68.33         56.55        73.74
+
+Best Trained Model (by 5-Fold CV ROC-AUC): XGBoost (Cost-Weighted)
+  -> Train Acc: 92.50% | 5-Fold CV ROC-AUC: 79.61% | Test ROC-AUC: 80.33%
+  -> Cost-Sensitive Threshold Tuning (UCI 5:1 Loss Rule): Lowering cutoff from 50.0% to 19.0% cuts bank cost from 130 to 107 (Default Recall: 66.67% -> 96.67%)
+Saved Champion Model -> outputs/models/best_credit_risk_model.joblib | 8 CSV tables | 13 300-DPI figures
+
+Step 5: Live Sample Borrower Prediction Demo...
+
+--- Sample Applicant #1 (Low-Risk Profile) ---
+Checking: >= 200 DM / Salary | Savings: 500 to < 1000 DM | Loan: 2,500 DM for 12 months | Age: 35
+-> Default Risk Probability : 5.68%
+-> Repayment Confidence     : 94.32%
+-> Final Decision (tau*=19.0%): GOOD CREDIT RISK (Approve Loan)
+
+--- Sample Applicant #2 (High-Risk Profile) ---
+Checking: < 0 DM | Savings: < 100 DM | Loan: 8,500 DM for 48 months | Age: 22
+-> Default Risk Probability : 81.77%
+-> Repayment Confidence     : 18.23%
+-> Final Decision (tau*=19.0%): BAD CREDIT RISK (Reject / Manual Review)
+
+================================================================================
+Pipeline Complete in 35.40s | Full log saved to: /Users/ommsubhammohanty/Documents/coding/python/MLW1/MLW_FINAL_PROJECT_CREDIT_RISKING/credit_risk_scoring/outputs/logs/execution_report.log
+================================================================================

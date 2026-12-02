@@ -1,0 +1,45 @@
+Feature,Mutual_Info_Score,RFECV_Ranking,RFECV_Selected,Abs_LogReg_Coef,Composite_Importance
+checking_status,0.0623,1,True,0.41865,0.69293
+credit_history_Critical / Other Credits,0.02651,1,True,0.97271,0.66102
+liquidity_tier_score,0.06026,1,True,0.30469,0.62404
+other_installment_plans_None,0.02216,1,True,0.8592,0.5738
+foreign_worker_Yes,0.00492,1,True,1.08498,0.53949
+housing_type_Rent,0.01954,1,True,0.76579,0.50973
+purpose_Car (Used),0.01505,1,True,0.77014,0.4757
+purpose_Education,0.0,1,True,0.95536,0.44027
+property_type_Unknown / No Property,0.0,1,True,0.83914,0.38671
+credit_amount,0.01982,1,True,0.37864,0.33356
+other_debtors_guarantors_Guarantor,0.0,1,True,0.72356,0.33344
+credit_history_No Credits / All Paid,0.00968,1,True,0.54127,0.32713
+monthly_installment_est,0.01968,1,True,0.35426,0.3212
+installment_rate_pct,0.0,1,True,0.69519,0.32037
+savings_status,0.02639,1,True,0.15813,0.28467
+purpose_Car (New),0.0,1,True,0.54691,0.25204
+purpose_Repairs,0.00084,1,True,0.52749,0.24983
+personal_status_sex_Male: Single,0.0,1,True,0.53124,0.24482
+purpose_Domestic Appliances,0.02391,1,True,0.07044,0.22436
+financial_burden_index,0.01594,1,True,0.1947,0.21765
+other_installment_plans_Stores,0.0,1,True,0.44291,0.20411
+purpose_Others,0.0,1,True,0.44184,0.20362
+personal_status_sex_Male: Divorced/Separated,0.0,1,True,0.43009,0.1982
+credit_to_age_ratio,0.0,1,True,0.40799,0.18802
+employment_to_age_ratio,0.00833,1,True,0.26111,0.18718
+housing_type_Own,0.00548,1,True,0.26783,0.16741
+property_type_Real Estate,0.00959,1,True,0.18342,0.16149
+telephone_Yes (Registered),0.0,1,True,0.34541,0.15918
+purpose_Retraining,0.0,1,True,0.33461,0.1542
+dependents_count,0.0,1,True,0.31678,0.14598
+credit_history_Delay in Past,0.00048,1,True,0.28212,0.13386
+property_type_Car or Other,0.01385,1,True,0.04391,0.13139
+other_debtors_guarantors_None,0.0,1,True,0.26985,0.12436
+credit_history_Existing Paid Duly,0.0,1,True,0.20913,0.09638
+purpose_Furniture / Equipment,0.0,1,True,0.17765,0.08187
+existing_credits_count,0.0,1,True,0.1535,0.07074
+job_qualification,0.00251,1,True,0.10733,0.06961
+purpose_Radio / Television,0.0,1,True,0.13213,0.06089
+personal_status_sex_Male: Married/Widowed,0.0,1,True,0.11829,0.05451
+residence_since_years,0.0,1,True,0.077,0.03548
+age_years,0.0,1,True,0.07298,0.03363
+employment_since,0.01057,2,False,0.03465,0.1008
+credit_density,0.0,3,False,0.03972,0.0183
+duration_months,0.00912,4,False,0.0344,0.08905

@@ -1,0 +1,8 @@
+Model,Threshold,Accuracy,Precision_Bad,Recall_Bad,F1_Bad,ROC_AUC,PR_AUC,TP,FP,TN,FN,Cost_UCI,Cost_Per_Applicant
+Logistic Regression (Baseline),0.5,0.765,0.5802,0.7833,0.6667,0.8094,0.6483,47,34,106,13,99,0.495
+XGBoost (Cost-Weighted) [Cost-Optimal tau*],0.19,0.505,0.3742,0.9667,0.5395,0.8033,0.6983,58,97,43,2,107,0.535
+Multi-Layer Perceptron (MLP),0.5,0.755,0.5753,0.7,0.6316,0.798,0.6438,42,31,109,18,121,0.605
+XGBoost (Cost-Weighted),0.5,0.75,0.5714,0.6667,0.6154,0.8033,0.6983,40,30,110,20,130,0.65
+Random Forest,0.5,0.8,0.6923,0.6,0.6429,0.7914,0.6766,36,16,124,24,136,0.68
+Decision Tree (Baseline),0.5,0.685,0.4824,0.6833,0.5655,0.7374,0.5014,41,44,96,19,139,0.695
+LightGBM (SMOTE Pipeline),0.5,0.775,0.6471,0.55,0.5946,0.7694,0.6422,33,18,122,27,153,0.765
